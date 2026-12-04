@@ -58,6 +58,34 @@ WPS Office collection forms may contain cells with embedded images (such as cell
 - `extract_embbed_images_from_xlsx.exe` - GUI应用程序
 - `README.md` - 本说明文档
 
+## 打包
+
+### 环境要求
+
+- Python 3.14（uv 管理的 CPython 即可）
+- PyInstaller **>= 6.22.3**（`pyproject.toml` 已按此约束；更低版本无法处理 uv/CPython 3.14 内置 Tcl/Tk 9.0 的 `//zipfs:` 库路径，运行时会报 `Tcl data directory ... not found`）
+- 依赖已声明在 `pyproject.toml`，使用 `uv` 安装
+
+### 打包步骤
+
+```powershell
+uv sync
+uv run pyinstaller --noconfirm extract_embbed_images_from_xlsx.spec
+```
+
+产物为单文件 GUI 程序：
+
+```
+dist\extract_embbed_images_from_xlsx.exe
+```
+
+`--noconfirm` 表示覆盖已有产物。中间文件位于 `build\extract_embbed_images_from_xlsx\`，可安全删除；`dist\` 下为最终可执行文件。
+
+### 注意
+
+- 请使用项目虚拟环境中的 PyInstaller（`uv run pyinstaller ...`），不要用全局或其他 Python 环境安装的版本。
+- `extract_embbed_images_from_xlsx.spec` 中的 `console=False` 表示无控制台窗口；如需调试启动阶段的错误，可临时改为 `console=True` 后重新打包。
+
 ## 技术实现
 
 ### GUI架构
