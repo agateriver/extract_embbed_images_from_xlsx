@@ -132,6 +132,6 @@ dist\extract_embbed_images_from_xlsx.exe
 
 ---
 
-**版本**: 0.1.1  
+**版本**: 0.1.2  
 **最后更新**: 2026年12月4日  
 **开发者**: xiepenguin@gmail.com
