@@ -36,7 +36,7 @@ WPS Office collection forms may contain cells with embedded images (such as cell
 3. **配置选项**（可选）：
    - ☑ 创建CSV文件：生成包含图像信息的CSV文件
    - ☑ 创建Excel文件：生成包含图像信息的XLSX文件
-   - ☑ 提取图像文件：将图像文件提取到media目录
+   - ☑ 提取图像文件：将图像文件提取到media子目录
 
 4. **开始提取**：
    - 点击"开始提取"按钮

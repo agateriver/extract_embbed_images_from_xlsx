@@ -6,9 +6,30 @@ from tkinter import ttk, filedialog, messagebox, scrolledtext
 from pathlib import Path
 import threading
 import queue
+import sys
+from datetime import date
 
 # openpyxl导入将在create_excel_worksheet方法中处理
 OPENPYXL_AVAILABLE = None  # 将在运行时确定
+
+def get_app_version():
+    """读取 pyproject.toml 中的版本号；打包后从 _MEIPASS 读取"""
+    base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    pyproject_path = os.path.join(base_dir, "pyproject.toml")
+    try:
+        import tomllib
+        with open(pyproject_path, "rb") as fp:
+            return tomllib.load(fp)["project"]["version"]
+    except (OSError, KeyError, ValueError):
+        return "未知"
+
+
+def get_build_date():
+    """打包后使用可执行文件的修改时间作为构建日期；源码运行返回“源码运行”"""
+    if getattr(sys, "frozen", False):
+        return date.fromtimestamp(os.path.getmtime(sys.executable)).isoformat()
+    return "源码运行"
+
 
 def win_path(path_str):
     """将路径字符串转换为Windows格式（如果适用）"""
@@ -69,7 +90,7 @@ class XLSXImageExtractorGUI:
         self.create_excel_check.grid(row=1, column=0, sticky=tk.W, pady=(5, 0))
         
         self.extract_images_var = tk.BooleanVar(value=True)
-        self.extract_images_check = ttk.Checkbutton(options_frame, text="提取图像文件到media目录", 
+        self.extract_images_check = ttk.Checkbutton(options_frame, text="提取图像文件到media子目录", 
                                                     variable=self.extract_images_var)
         self.extract_images_check.grid(row=2, column=0, sticky=tk.W, pady=(5, 0))
         
@@ -101,6 +122,15 @@ class XLSXImageExtractorGUI:
         
         self.log_text = scrolledtext.ScrolledText(main_frame, width=70, height=15, wrap=tk.WORD)
         self.log_text.grid(row=9, column=0, columnspan=3, sticky=(tk.W, tk.E, tk.N, tk.S))
+        
+        # 版本与构建信息
+        self.version_label = ttk.Label(
+            main_frame,
+            text=f"版本 {get_app_version()}  |  构建日期 {get_build_date()}",
+            foreground="#666666",
+            anchor=tk.E,
+        )
+        self.version_label.grid(row=10, column=0, columnspan=3, sticky=(tk.W, tk.E), pady=(5, 0))
         
         # 配置网格权重使日志区域可扩展
         main_frame.rowconfigure(9, weight=1)

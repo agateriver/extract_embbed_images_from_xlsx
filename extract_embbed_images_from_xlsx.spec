@@ -5,7 +5,7 @@ a = Analysis(
     ['extract_embbed_images_from_xlsx.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('pyproject.toml', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
