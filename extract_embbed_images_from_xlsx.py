@@ -427,14 +427,6 @@ class XLSXImageExtractorGUI:
                 if self.create_csv(tuples_list, output_dir):
                     self.queue_message("progress", 50)
             
-            # 创建Excel工作表
-            if create_excel:
-                self.queue_message("status", "正在创建Excel工作表...")
-                media_dir =os.path.abspath(os.path.join(output_dir, 'media')) if extract_images else None
-                if self.create_excel_worksheet(tuples_list, output_dir, media_dir):
-                    self.queue_message("log", "Excel工作表创建成功")
-                self.queue_message("progress", 70)
-            
             # 提取图像文件
             if extract_images:
                 self.queue_message("status", "正在提取图像文件...")
@@ -442,6 +434,14 @@ class XLSXImageExtractorGUI:
                 self.extract_subdir_from_zip(xlsx_path, 'xl/media', media_dir)
                 self.queue_message("log", f"图像文件已提取到 {media_dir}")
                 self.queue_message("progress", 90)
+            
+            # 创建Excel工作表
+            if create_excel:
+                self.queue_message("status", "正在创建Excel工作表...")
+                media_dir =os.path.abspath(os.path.join(output_dir, 'media')) if extract_images else None
+                if self.create_excel_worksheet(tuples_list, output_dir, media_dir):
+                    self.queue_message("log", "Excel工作表创建成功")
+                self.queue_message("progress", 70)
             
             # 完成
             self.queue_message("status", f"完成 - 提取了 {len(tuples_list)} 个图像")
